@@ -3,5 +3,12 @@
 version = 4
 
 [[package]]
+name = "add_two"
+version = "0.1.0"
+
+[[package]]
 name = "learn-rust"
 version = "0.1.0"
+dependencies = [
+ "add_two",
+]

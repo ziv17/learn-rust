@@ -1,14 +1,16 @@
 // use std::collections::HashMap;
 // use std::collections::hash_map::Entry;
 
-use std::fs::File;
-use std::io::{self, Read};
+// use std::fs::File;
+// use std::io::{self, Read};
 
-fn read_username_from_file() -> Result<String, io::Error> {
-    let mut username = String::new();
-    File::open("hello.txt")?.read_to_string(&mut username)?;
-    Ok(username)
-}
+use learn_rust::add_three;
+
+// fn read_username_from_file() -> Result<String, io::Error> {
+//     let mut username = String::new();
+//     File::open("hello.txt")?.read_to_string(&mut username)?;
+//     Ok(username)
+// }
 
 fn f(x: i32) -> i32 {
     x
@@ -29,12 +31,10 @@ mod tests {
 }
 
 fn main() {
-    let s = "a".chars();
-    let c = s.last();
     f(3);
-    println!("{c:?}.");
-    let username = read_username_from_file();
-    println!("{username:?}");
+    let r = add_three(2);
+    println!("{r}.");
+    // let username = read_username_from_file();
     // let mut h: HashMap<char, Vec<usize>> = HashMap::new();
 
     // for (i, c) in "hello!".chars().enumerate() {
