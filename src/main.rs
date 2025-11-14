@@ -1,36 +1,15 @@
-#[derive(Debug)]
-enum List {
-    Cons(i32, Box<List>),
-    Nil,
-}
-
-
-#[derive(Debug)]
-struct MyBox<T>(T);
-
-impl<T> MyBox<T> {
-    fn new(x: T) -> MyBox<T> {
-        MyBox(x)
-    }
-}
-use std::ops::Deref;
-
-impl<T> Deref for MyBox<T> {
-    type Target = T;
-
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
-}
-
-use crate::List::{Cons, Nil};
+use std::cell::RefCell;
 
 fn main() {
-    let x = 5;
-    let y = MyBox::new(x);
+    let v = RefCell::new(vec![1, 2, 3]);
+    let v1 = v.borrow_mut();
+    let n = &v1[0];
+    println!("{n}");
+    // v.borrow_mut().push(0);
+    println!("{n}");
 
-    assert_eq!(5, x);
-    assert_eq!(5, *y);
-    let list = Cons(1, Box::new(Cons(2, Box::new(Cons(3, Box::new(Nil))))));
-    println!("{list:?}");
+    let mut v3 = v.borrow_mut();
+    let mut v2 = v.borrow_mut();
+    v3.push(0);
+    v2.push(0);
 }
