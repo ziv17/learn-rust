@@ -1,0 +1,55 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "name": "Debug executable 'learn-rust'",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "run",
+                    "--bin=learn-rust"
+                ]
+            },
+            "args": []
+        },
+        {
+            "name": "Debug unit tests in executable 'learn-rust'",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--bin=learn-rust"
+                ]
+            }
+        },
+        {
+            "name": "Debug executable 'hello'",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "run",
+                    "--manifest-path=hello/Cargo.toml"
+                ]
+            },
+            "args": []
+        },
+        {
+            "name": "Debug unit tests in executable 'hello'",
+            "type": "lldb",
+            "re'quest": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--manifest-path=hello/Cargo.toml"
+                ]
+            }
+        }
+    ]
+}
